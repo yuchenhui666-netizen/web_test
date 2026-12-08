@@ -13,3 +13,112 @@
 @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:60px}.hero-visual{max-width:420px}.about-grid,.project-card,.contact{grid-template-columns:1fr}.skill-grid{grid-template-columns:1fr 1fr}.game-preview{border-right:0;border-bottom:3px solid var(--line)}.contact{gap:30px}.tiny-note{right:0}.section-number{left:0;top:-22px}}
 @media(max-width:650px){.site-header{min-height:62px}.menu-button{display:block}.site-nav{position:absolute;left:0;right:0;top:100%;display:none;flex-direction:column;padding:12px 20px 20px;background:var(--paper);border-bottom:2px solid var(--line)}.site-nav.open{display:flex}.site-nav a{border-bottom:1px dashed rgba(59,53,64,.3)}.section{width:min(90vw,560px);padding:78px 0}.hero{min-height:auto;padding-top:55px}.hero h1{font-size:2.65rem}.quick-stats{margin-top:36px}.quick-stats li{padding:0 14px}.hero-visual{width:92%;margin-top:15px}.skill-grid{grid-template-columns:1fr}.dialog-card{display:block}.dialog-icon{margin-bottom:16px}.project-card{box-shadow:6px 6px 0 var(--line)}.game-preview{min-height:360px}.preview-title{font-size:2rem}.project-actions{align-items:flex-start;flex-direction:column}.contact-links a{grid-template-columns:65px 1fr auto;gap:8px;font-size:.82rem}.site-footer{flex-direction:column;text-align:center}.marquee div{animation-duration:17s}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.blink,.marquee div,.status-dot{animation:none}.reveal{opacity:1;transform:none;transition:none}.skill-card{transition:none}}
+
+
+.github-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px;
+  margin-bottom: 34px;
+}
+
+.github-project {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+}
+
+.github-project .project-copy {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  padding: clamp(24px, 3vw, 36px);
+}
+
+.github-project .project-copy h3 {
+  font-size: clamp(1.6rem, 2.8vw, 2.45rem);
+}
+
+.github-project .project-copy p {
+  margin: 0;
+}
+
+.github-project .project-actions {
+  margin-top: auto;
+}
+
+.project-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 176px;
+  border-bottom: 3px solid var(--line);
+  background-image:
+    linear-gradient(rgba(59, 53, 64, .09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(59, 53, 64, .09) 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: center;
+}
+
+.draco-art {
+  background-color: #ddf2ea;
+}
+
+.draco-shield {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 94px;
+  background: var(--line);
+  clip-path: polygon(50% 0, 100% 16%, 100% 58%, 86% 79%, 50% 100%, 14% 79%, 0 58%, 0 16%);
+}
+
+.draco-shield::before,
+.draco-shield::after {
+  content: "";
+  grid-area: 1 / 1;
+}
+
+.draco-shield::before {
+  width: 74px;
+  height: 82px;
+  background: var(--mint);
+  clip-path: inherit;
+}
+
+.draco-shield::after {
+  width: 31px;
+  height: 16px;
+  border-left: 5px solid var(--line);
+  border-bottom: 5px solid var(--line);
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+.morph-art {
+  gap: clamp(10px, 3vw, 22px);
+  background-color: #ffe4e9;
+}
+
+.morph-board {
+  width: clamp(54px, 14vw, 76px);
+  aspect-ratio: 1;
+  border: 3px solid var(--line);
+  box-shadow: 4px 4px 0 var(--line);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(100% / 3 - 1px), var(--line) calc(100% / 3 - 1px) calc(100% / 3)) padding-box,
+    repeating-linear-gradient(transparent 0 calc(100% / 3 - 1px), var(--line) calc(100% / 3 - 1px) calc(100% / 3)) padding-box,
+    linear-gradient(var(--pink) 0 calc(100% / 3), var(--cream) calc(100% / 3) calc(200% / 3), var(--mint) calc(200% / 3)) padding-box;
+}
+
+.morph-board-reordered {
+  transform: rotate(-90deg);
+}
+
+.morph-arrow {
+  font: 700 1.65rem var(--pixel);
+}
+
+@media (max-width: 760px) {
+  .github-projects {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
