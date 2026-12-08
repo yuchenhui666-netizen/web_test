@@ -9,6 +9,12 @@ nav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () =
   nav.classList.remove('open');
   menuButton?.setAttribute('aria-expanded', 'false');
 }));
+const languageSwitch = document.querySelector('.language-switch');
+if (languageSwitch) {
+  const keepSection = () => { languageSwitch.hash = window.location.hash; };
+  keepSection();
+  window.addEventListener('hashchange', keepSection);
+}
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const revealItems = document.querySelectorAll('.reveal');
 if (reduceMotion || !('IntersectionObserver' in window)) revealItems.forEach((item) => item.classList.add('is-visible'));
